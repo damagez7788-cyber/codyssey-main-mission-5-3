@@ -1,0 +1,53 @@
+Actual input:
+INIT "강준권"
+COMMIT "First note"
+BRANCH feature
+SWITCH feature
+COMMIT "Add login"
+SWITCH main
+COMMIT "Add payment"
+MERGE feature
+LOG
+PATH 000000000001 000000000004
+ANCESTORS 000000000004
+SEARCH login
+LOG --sort-by=author
+QUIT
+
+Actual output:
+mini-git> Initialized repository.
+Current branch: main
+Current user: 강준권
+mini-git> [main 000000000001] First note
+mini-git> Created branch: feature
+mini-git> Switched to branch: feature
+mini-git> [feature 000000000002] Add login
+mini-git> Switched to branch: main
+mini-git> [main 000000000003] Add payment
+mini-git> [main 000000000004] Merge feature into main
+mini-git> commit 000000000001 (강준권, 2026-12-10T17:04:44.453324+00:00)
+First note
+commit 000000000002 (강준권, 2026-12-10T17:04:44.453324+00:00)
+Add login
+commit 000000000003 (강준권, 2026-12-10T17:04:44.453324+00:00)
+Add payment
+commit 000000000004 (강준권, 2026-12-10T17:04:44.454326+00:00)
+Merge feature into main
+mini-git> Path: 000000000001 -> 000000000002 -> 000000000004
+mini-git> commit 000000000001 (강준권, 2026-12-10T17:04:44.453324+00:00)
+First note
+commit 000000000002 (강준권, 2026-12-10T17:04:44.453324+00:00)
+Add login
+commit 000000000003 (강준권, 2026-12-10T17:04:44.453324+00:00)
+Add payment
+mini-git> commit 000000000002 (강준권, 2026-12-10T17:04:44.453324+00:00)
+Add login
+mini-git> commit 000000000001 (강준권, 2026-12-10T17:04:44.453324+00:00)
+First note
+commit 000000000002 (강준권, 2026-12-10T17:04:44.453324+00:00)
+Add login
+commit 000000000003 (강준권, 2026-12-10T17:04:44.453324+00:00)
+Add payment
+commit 000000000004 (강준권, 2026-12-10T17:04:44.454326+00:00)
+Merge feature into main
+mini-git> 

@@ -1,0 +1,13 @@
+test_ancestors_and_index (test_graph.MiniGitTests.test_ancestors_and_index) ... ok
+test_no_sort_api (test_graph.MiniGitTests.test_no_sort_api) ... ok
+test_path_tie_and_reverse (test_graph.MiniGitTests.test_path_tie_and_reverse) ... ok
+test_sort_and_stability (test_graph.MiniGitTests.test_sort_and_stability) ... ok
+test_topology_all_branches_and_merge (test_graph.MiniGitTests.test_topology_all_branches_and_merge) ... ok
+test_unknown_inputs_and_session_ids (test_graph.MiniGitTests.test_unknown_inputs_and_session_ids) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.037s
+
+OK
+
+Exit code: 0
