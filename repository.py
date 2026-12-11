@@ -18,9 +18,11 @@ class Repository:
     @property
     def head(self):return self.branches[self.branch]
     def create_branch(self,name):
+        """현재 HEAD를 가리키는 새 이름을 등록합니다. 중복은 ValueError입니다."""
         if name in self.branches:raise ValueError(f'Branch already exists: {name}')
         self.branches[name]=self.head
     def switch(self,name):
+        """등록된 브랜치로 이동합니다. 없는 이름은 ValueError입니다."""
         if name not in self.branches:raise ValueError(f'Unknown branch: {name}')
         self.branch=name
     def commit(self,message,extra_parent=None):
@@ -44,11 +46,13 @@ class Repository:
     def require_commit(self,h):
         if h not in self.commits:raise ValueError(f'Unknown commit: {h}')
     def log(self,sort_by=None):
+        """기본 위상 순서 또는 지정한 표시 순서로 모든 커밋을 반환합니다."""
         if sort_by is None:return [self.commits[h] for h in topological(self.commits,self.children)]
         if sort_by=='date':return merge_sort(list(self.commits.values()),lambda c:c.timestamp)
         if sort_by=='author':return merge_sort(list(self.commits.values()),lambda c:c.author)
         raise ValueError('Invalid args')
     def path(self,start,end):
+        """두 커밋의 최단 무방향 경로를 반환합니다. ID 존재를 먼저 확인합니다."""
         self.require_commit(start);self.require_commit(end);return shortest_path(self.adjacency,start,end)
     def ancestors(self,h):self.require_commit(h);return [self.commits[x] for x in all_ancestors(self.commits,h)]
     def search(self,text,author=False):
