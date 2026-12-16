@@ -3,6 +3,34 @@
 강준권 · 코디세이 본과정 5-3.
 파일 본문을 추적하는 실제 Git이 아니라 커밋 메타데이터를 연결하는 Python 표준 라이브러리 프로그램입니다. 네트워크·영구 저장은 없고 종료하면 기록이 사라집니다.
 
+## 과제 목표와 확인 위치
+
+아래는 과제에서 연습하는 내용을 구현과 실행 기록에 연결한 설명입니다. 각 항목 끝에서 평가자에게 보여줄 자료를 바로 열 수 있습니다.
+
+### 1. 커밋과 브랜치를 연결하기
+
+커밋은 변경 기록 한 건이고 브랜치는 특정 커밋을 가리키는 이름입니다. 커밋은 앞선 기록을 부모로 기억하므로 연결된 변경 이력을 볼 수 있습니다.
+
+**평가자에게 보여줄 곳**
+
+브랜치를 만들고 전환한 뒤 서로 다른 부모를 가진 기록을 보여줍니다. [저장소 모델](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/repository.py) · [브랜치·커밋 기록](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/evidence/repl.txt#L21-L27)
+
+### 2. 부모에서 자식 순으로 보고 조건으로 검색하기
+
+기본 목록은 부모 기록이 자식보다 먼저 나오도록 연결 관계를 기준으로 정렬합니다. 메시지 단어와 작성자는 미리 색인에 넣어 검색할 때 관련된 커밋을 찾습니다.
+
+**평가자에게 보여줄 곳**
+
+기본 LOG와 검색 결과를 실행 기록에서 비교합니다. [정렬·탐색 코드](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/algorithms.py) · [기록과 검색](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/evidence/repl.txt#L28-L36)
+
+### 3. 두 커밋 사이의 짧은 경로 찾기
+
+가까운 커밋부터 한 단계씩 살펴보는 너비 우선 탐색(BFS)으로 두 기록을 적은 연결로 잇는 경로를 찾습니다.
+
+**평가자에게 보여줄 곳**
+
+PATH 명령 결과를 보여줍니다. [경로 실행 기록](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/evidence/repl.txt#L43-L44)
+
 ## 실행
 
 ```sh
