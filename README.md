@@ -5,31 +5,76 @@
 
 ## 과제 목표와 확인 위치
 
-아래는 과제에서 연습하는 내용을 구현과 실행 기록에 연결한 설명입니다. 각 항목 끝에서 평가자에게 보여줄 자료를 바로 열 수 있습니다.
+실행 기록에 있는 네 개의 커밋을 예로 들었습니다. 긴 커밋 번호는 읽기 쉽게 마지막 숫자로 줄였습니다. 1에서 갈라진 2와 3이 4에서 다시 합쳐집니다.
 
-### 1. 커밋과 브랜치를 연결하기
+### 1. 커밋을 연결한 그래프가 한 바퀴 돌지 않는 이유
 
-커밋은 변경 기록 한 건이고 브랜치는 특정 커밋을 가리키는 이름입니다. 커밋은 앞선 기록을 부모로 기억하므로 연결된 변경 이력을 볼 수 있습니다.
+**커밋**은 변경 기록 한 건입니다. 새 커밋을 만들 때 바로 앞의 기록을 부모로 저장합니다. 브랜치는 작업 흐름의 끝을 가리키며 두 갈래를 병합할 때는 부모가 둘일 수 있습니다. 새 기록은 이미 존재하는 부모만 가리키므로 부모를 계속 따라가도 출발점으로 돌아올 수 없습니다. 이렇게 방향이 있고 순환이 없는 구조가 **DAG**입니다.
 
-**평가자에게 보여줄 곳**
+**구현 내용 및 확인 방법**
 
-브랜치를 만들고 전환한 뒤 서로 다른 부모를 가진 기록을 보여줍니다. [저장소 모델](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/repository.py) · [브랜치·커밋 기록](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/evidence/repl.txt#L21-L27)
+기록에서 1번 이후 feature의 2번과 main의 3번이 만들어집니다. 4번은 양쪽을 합친 커밋입니다. 코드에서 부모 목록과 부모별 자식 목록을 각각 어떻게 채우는지 비교합니다.
 
-### 2. 부모에서 자식 순으로 보고 조건으로 검색하기
+**관련 소스코드**
 
-기본 목록은 부모 기록이 자식보다 먼저 나오도록 연결 관계를 기준으로 정렬합니다. 메시지 단어와 작성자는 미리 색인에 넣어 검색할 때 관련된 커밋을 찾습니다.
+- [커밋 구조 · `repository.py` 7~12줄](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/repository.py#L7-L12)
+- [부모 연결과 병합 · `repository.py` 28~45줄](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/repository.py#L28-L45)
+- [브랜치와 병합 기록 · `evidence/repl.txt` 21~27줄](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/evidence/repl.txt#L21-L27)
 
-**평가자에게 보여줄 곳**
+### 2. 모든 부모가 먼저 나오는 로그 만들기
 
-기본 LOG와 검색 결과를 실행 기록에서 비교합니다. [정렬·탐색 코드](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/algorithms.py) · [기록과 검색](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/evidence/repl.txt#L28-L36)
+커밋이 빠르게 만들어지면 같은 시각을 가질 수 있어 시각만 정렬해서는 부모 순서를 확정하기 어렵습니다. **위상 정렬**은 먼저 나와야 하는 항목을 모두 출력한 뒤 다음 항목을 내보내는 방법입니다. 각 커밋에 아직 출력되지 않은 부모가 몇 개인지 기록합니다.
 
-### 3. 두 커밋 사이의 짧은 경로 찾기
+**구현 내용 및 확인 방법**
 
-가까운 커밋부터 한 단계씩 살펴보는 너비 우선 탐색(BFS)으로 두 기록을 적은 연결로 잇는 경로를 찾습니다.
+부모 수가 0인 1번을 먼저 출력합니다. 2번과 3번 중 하나를 출력해도 4번에는 아직 부모가 하나 남습니다. 둘을 모두 출력해야 4번이 대기열에 들어갑니다. 기본 `LOG`와 날짜순 정렬이 다른 기준을 쓰는 이유입니다.
 
-**평가자에게 보여줄 곳**
+**관련 소스코드**
 
-PATH 명령 결과를 보여줍니다. [경로 실행 기록](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/evidence/repl.txt#L43-L44)
+- [남은 부모 수 계산 · `algorithms.py` 12~22줄](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/algorithms.py#L12-L22)
+- [로그 방식 선택 · `repository.py` 48~52줄](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/repository.py#L48-L52)
+- [부모 우선 출력 · `evidence/repl.txt` 28~35줄](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/evidence/repl.txt#L28-L35)
+
+### 3. 두 커밋 사이의 최단 경로와 모든 조상 찾기
+
+`PATH`는 부모와 자식 양쪽으로 이동할 수 있는 연결에서 가까운 곳부터 한 단계씩 확인하는 **너비 우선 탐색(BFS)**을 사용합니다. 각 연결을 한 걸음으로 세므로 처음 도착한 경로가 가장 짧습니다. `ANCESTORS`는 부모 방향으로만 깊이 따라가는 **깊이 우선 탐색(DFS)**을 사용하며 이미 본 조상은 건너뜁니다.
+
+**구현 내용 및 확인 방법**
+
+1번에서 4번으로 가는 경로는 1 → 2 → 4가 출력됩니다. 4번의 조상을 찾으면 다른 갈래인 3번도 포함해 1·2·3이 나옵니다. 공통 조상인 1번은 한 번만 나오고 출발점인 4번은 제외됩니다.
+
+**관련 소스코드**
+
+- [최단 경로와 조상 탐색 · `algorithms.py` 24~44줄](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/algorithms.py#L24-L44)
+- [두 결과 비교 · `evidence/repl.txt` 36~42줄](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/evidence/repl.txt#L36-L42)
+
+### 4. 병합 정렬의 시간과 같은 값의 순서
+
+직접 구현한 **병합 정렬**은 목록을 반씩 나누고 작은 목록부터 순서대로 합칩니다. 항목이 n개일 때 나누는 단계는 약 log n번이고 각 단계에서 합쳐 볼 항목은 총 n개입니다. 평균과 최악 모두 O(n log n)입니다.
+
+**구현 내용 및 확인 방법**
+
+날짜나 작성자 이름이 같으면 합치는 과정에서 왼쪽 항목을 먼저 고릅니다. 코드의 `<=`가 이 규칙입니다. 같은 기준값을 가진 항목의 원래 순서를 지키는 방식을 **안정 정렬**이라고 합니다.
+
+**관련 소스코드**
+
+- [반으로 나누고 합치는 코드 · `algorithms.py` 2~10줄](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/algorithms.py#L2-L10)
+- [같은 값의 순서 검사 · `tests/test_graph.py` 30~33줄](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/tests/test_graph.py#L30-L33)
+
+### 5. 역색인으로 원하는 기록을 바로 찾는 방법
+
+**역색인**은 단어에서 그 단어가 들어간 기록 번호를 찾는 목록입니다. 커밋을 만들 때 메시지를 소문자로 바꾸고 공백으로 나눈 단어마다 번호를 추가합니다. 작성자 이름은 별도로 관리합니다. 미리 색인을 만드는 시간과 저장 공간을 들여 반복 조회 비용을 줄였습니다.
+
+**구현 내용 및 확인 방법**
+
+`SEARCH login`을 실행하면 `Add login` 기록이 나옵니다. 전체 커밋 n건을 훑는 검색은 최소 n건을 확인합니다. 색인은 단어 길이를 고정하면 평균 O(1)에 번호 목록을 찾고, 일치한 k건을 꺼내는 데 O(k)가 듭니다. 단어의 일부가 아닌 등록한 단어 단위로 찾습니다.
+
+**관련 소스코드**
+
+- [단어와 작성자 색인 · `repository.py` 39~40줄](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/repository.py#L39-L40)
+- [검색 결과 구성 · `repository.py` 58~61줄](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/repository.py#L58-L61)
+- [전체 순회 방지 검사 · `tests/test_graph.py` 22~29줄](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/tests/test_graph.py#L22-L29)
+- [검색 결과 · `evidence/repl.txt` 43~44줄](https://github.com/damagez7788-cyber/codyssey-main-mission-5-3/blob/main/evidence/repl.txt#L43-L44)
 
 ## 실행
 
